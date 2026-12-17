@@ -1,15 +1,16 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import type { ParseEvent } from "@/app/api/parse/route";
 import { Portfolio } from "@/components/Portfolio";
-import { UploadZone } from "@/components/UploadZone";
+import { UploadZone, type ParseStep } from "@/components/UploadZone";
 import { SAMPLE_PROFILE } from "@/lib/sample";
 import type { Profile } from "@/lib/schema";
 
 export default function Home() {
   const [profile, setProfile] = useState<Profile | null>(null);
   const [isSample, setIsSample] = useState(false);
-  const [loading, setLoading] = useState(false);
+  const [parseStep, setParseStep] = useState<ParseStep>(null);
   const [error, setError] = useState<string | null>(null);
   const [selectedFileName, setSelectedFileName] = useState<string | null>(null);
   const [uploadedPdfUrl, setUploadedPdfUrl] = useState<string | null>(null);
@@ -22,8 +23,17 @@ export default function Home() {
     };
   }, [uploadedPdfUrl]);
 
+  function applyParsedProfile(parsed: Profile, file: File) {
+    if (uploadedPdfUrl) {
+      URL.revokeObjectURL(uploadedPdfUrl);
+    }
+    setUploadedPdfUrl(URL.createObjectURL(file));
+    setProfile(parsed);
+    setIsSample(false);
+  }
+
   async function handleFileSelected(file: File) {
-    setLoading(true);
+    setParseStep("reading");
     setError(null);
     setSelectedFileName(file.name);
 
@@ -33,29 +43,76 @@ export default function Home() {
 
       const res = await fetch("/api/parse", {
         method: "POST",
+        headers: { Accept: "application/x-ndjson" },
         body: formData,
       });
 
-      const data = (await res.json().catch(() => null)) as {
-        profile?: Profile;
-        error?: string;
-      } | null;
+      const contentType = res.headers.get("content-type") ?? "";
+      if (!contentType.includes("application/x-ndjson") || !res.body) {
+        const data = (await res.json().catch(() => null)) as {
+          profile?: Profile;
+          error?: string;
+        } | null;
 
-      if (!res.ok || !data?.profile) {
-        setError(data?.error || "Could not parse this resume. Please try again.");
+        if (!res.ok || !data?.profile) {
+          setError(
+            data?.error || "Could not parse this resume. Please try again."
+          );
+          return;
+        }
+
+        applyParsedProfile(data.profile, file);
         return;
       }
 
-      if (uploadedPdfUrl) {
-        URL.revokeObjectURL(uploadedPdfUrl);
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = "";
+      let receivedProfile: Profile | null = null;
+      let streamError: string | null = null;
+
+      const handleLine = (line: string) => {
+        const trimmed = line.trim();
+        if (!trimmed) return;
+        const event = JSON.parse(trimmed) as ParseEvent;
+        if ("step" in event) {
+          setParseStep(event.step);
+        } else if ("error" in event) {
+          streamError = event.error;
+        } else if ("profile" in event) {
+          receivedProfile = event.profile;
+        }
+      };
+
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, { stream: true });
+        const lines = buffer.split("\n");
+        buffer = lines.pop() ?? "";
+        for (const line of lines) {
+          handleLine(line);
+        }
       }
-      setUploadedPdfUrl(URL.createObjectURL(file));
-      setProfile(data.profile);
-      setIsSample(false);
+
+      if (buffer.trim()) {
+        handleLine(buffer);
+      }
+
+      if (streamError) {
+        setError(streamError);
+        return;
+      }
+      if (!receivedProfile) {
+        setError("Could not parse this resume. Please try again.");
+        return;
+      }
+
+      applyParsedProfile(receivedProfile, file);
     } catch {
       setError("Network error while uploading. Please try again.");
     } finally {
-      setLoading(false);
+      setParseStep(null);
     }
   }
 
@@ -98,7 +155,7 @@ export default function Home() {
 
   return (
     <UploadZone
-      loading={loading}
+      parseStep={parseStep}
       error={error}
       selectedFileName={selectedFileName}
       onFileSelected={handleFileSelected}

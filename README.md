@@ -70,6 +70,7 @@ Resume formats vary widely across single-column, two-column, academic, and chron
 - **Graceful Missing Sections (`src/components/Portfolio.tsx`):** Every portfolio section returns `null` when its data is empty, and the sticky navigation bar only renders links for sections that exist.
 - **Safe URL Rendering (`src/lib/url.ts`):** Only `http:`, `https:`, and `mailto:` links are rendered, and bare domains automatically receive `https://`.
 - **Standalone HTML Export (`src/lib/exportHtml.ts`):** Users can click **Download HTML** to export a self-contained `.html` portfolio file (with inline CSS, responsive layout, mobile menu, and escaped content) ready to host on GitHub Pages, Netlify Drop, or any static server.
+- **Live Parse Progress (`src/app/api/parse/route.ts` & `src/components/UploadZone.tsx`):** When requested with `Accept: application/x-ndjson`, `POST /api/parse` streams real step events (`"reading"` during `readPdf`, then `"building"` during Gemini structuring and grounding) while preserving standard JSON responses for `curl` and API clients.
 
 ## Error Handling
 

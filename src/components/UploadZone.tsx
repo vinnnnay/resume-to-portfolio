@@ -4,8 +4,10 @@ import { useRef, useState } from "react";
 
 const MAX_BYTES = 4 * 1024 * 1024;
 
+export type ParseStep = "reading" | "building" | null;
+
 interface UploadZoneProps {
-  loading: boolean;
+  parseStep: ParseStep;
   error: string | null;
   selectedFileName: string | null;
   onFileSelected: (file: File) => void;
@@ -13,8 +15,21 @@ interface UploadZoneProps {
   onViewSample: () => void;
 }
 
+const STEPS = [
+  {
+    id: "reading" as const,
+    label: "Reading PDF",
+    detail: "Extracting text and embedded links",
+  },
+  {
+    id: "building" as const,
+    label: "Building portfolio",
+    detail: "Structuring and grounding profile data",
+  },
+];
+
 export function UploadZone({
-  loading,
+  parseStep,
   error,
   selectedFileName,
   onFileSelected,
@@ -25,6 +40,7 @@ export function UploadZone({
   const [dragging, setDragging] = useState(false);
   const [clientError, setClientError] = useState<string | null>(null);
 
+  const loading = parseStep !== null;
   const displayError = clientError ?? error;
 
   function validateAndSubmit(file: File | undefined) {
@@ -127,27 +143,83 @@ export function UploadZone({
             }}
             className={`flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed px-6 py-10 text-center transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6A00] focus-visible:ring-offset-2 focus-visible:ring-offset-[#1F1F1F] ${
               loading
-                ? "cursor-wait border-[#FF6A00]/60 bg-[#141414]/60"
+                ? "cursor-wait border-[#FF6A00]/60 bg-[#141414]/70"
                 : dragging
                   ? "border-[#FF6A00] bg-[#FF6A00]/10"
                   : "border-white/15 bg-[#141414]/50 hover:border-[#FF6A00]/70 hover:bg-[#141414]/80"
             }`}
           >
             {loading ? (
-              <>
-                <div
-                  className="h-10 w-10 animate-spin rounded-full border-3 border-white/15 border-t-[#FF6A00]"
-                  aria-hidden="true"
-                />
-                <p className="mt-4 text-base font-bold text-[#F2F2F2]">
-                  Reading your resume…
-                </p>
+              <div className="w-full max-w-xs text-left" aria-live="polite">
                 {selectedFileName ? (
-                  <p className="mt-1 max-w-full truncate text-sm text-[#A3A3A3]">
+                  <p className="mb-4 truncate text-center text-xs font-bold text-[#A3A3A3]">
                     {selectedFileName}
                   </p>
                 ) : null}
-              </>
+
+                <ol className="space-y-3">
+                  {STEPS.map((step, index) => {
+                    const activeIndex = parseStep === "building" ? 1 : 0;
+                    const isDone = index < activeIndex;
+                    const isActive = index === activeIndex;
+
+                    return (
+                      <li
+                        key={step.id}
+                        className={`flex items-start gap-3 rounded-xl border px-4 py-3 transition ${
+                          isActive
+                            ? "border-[#FF6A00]/50 bg-[#1F1F1F]"
+                            : isDone
+                              ? "border-white/10 bg-[#1F1F1F]/60"
+                              : "border-white/5 bg-[#141414]/40 opacity-60"
+                        }`}
+                      >
+                        <div className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center">
+                          {isDone ? (
+                            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#FF6A00] text-[#141414]">
+                              <svg
+                                className="h-3.5 w-3.5"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="3"
+                                aria-hidden="true"
+                              >
+                                <polyline points="20 6 9 17 4 12" />
+                              </svg>
+                            </span>
+                          ) : isActive ? (
+                            <span
+                              className="h-5 w-5 animate-spin rounded-full border-2 border-white/20 border-t-[#FF6A00]"
+                              aria-hidden="true"
+                            />
+                          ) : (
+                            <span
+                              className="h-2.5 w-2.5 rounded-full bg-white/25"
+                              aria-hidden="true"
+                            />
+                          )}
+                        </div>
+
+                        <div className="min-w-0">
+                          <p
+                            className={`text-sm font-bold ${
+                              isActive || isDone
+                                ? "text-[#F2F2F2]"
+                                : "text-[#A3A3A3]"
+                            }`}
+                          >
+                            {step.label}
+                          </p>
+                          <p className="mt-0.5 text-xs text-[#A3A3A3]">
+                            {step.detail}
+                          </p>
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ol>
+              </div>
             ) : (
               <>
                 <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#FF6A00]/30 bg-[#FF6A00]/10 text-[#FF6A00]">
