@@ -7,11 +7,14 @@ Transform a PDF resume into a clean, responsive portfolio website automatically 
 ### Upload Screen
 ![Upload Screen](screenshots/upload-screen.png)
 
-### Generated Portfolio (Desktop)
-![Desktop Portfolio](screenshots/portfolio-desktop.png)
+### Generated Portfolio — Hero & Stats
+![Generated Portfolio Hero](screenshots/portfolio-hero.png)
 
-### Generated Portfolio (Mobile — 375 px)
-![Mobile Portfolio](screenshots/portfolio-mobile.png)
+### Generated Portfolio — Projects
+![Generated Portfolio Projects](screenshots/portfolio-projects.jpg)
+
+### Generated Portfolio — Experience
+![Generated Portfolio Experience](screenshots/portfolio-experience.jpg)
 
 ## Tech Stack
 
