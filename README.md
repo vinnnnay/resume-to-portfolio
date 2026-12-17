@@ -16,7 +16,7 @@ Transform a PDF resume into a clean, responsive portfolio website automatically 
 ## Tech Stack
 
 - **Framework:** Next.js (App Router) with TypeScript
-- **Styling:** Tailwind CSS
+- **Styling & Font:** Tailwind CSS + Lato (`@fontsource/lato`)
 - **PDF Parsing:** [`unpdf`](https://github.com/unjs/unpdf) (text extraction + PDF link annotations)
 - **LLM Structuring:** Google Gemini API via [`@google/genai`](https://www.npmjs.com/package/@google/genai)
 - **Validation:** [`zod`](https://zod.dev/) (single schema shared by backend and UI)

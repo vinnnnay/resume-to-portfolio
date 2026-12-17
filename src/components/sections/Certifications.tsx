@@ -20,19 +20,19 @@ export function Certifications({
       <SectionHeading
         id="certifications"
         eyebrow="Recognition"
-        title="Certifications & Achievements"
+        title="Certifications"
       />
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
         {certifications.length > 0 ? (
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-500">
+          <div className="rounded-2xl border border-white/10 bg-[#1F1F1F] p-6">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-[#A3A3A3]">
               Certifications
             </h3>
-            <ul className="mt-4 space-y-2.5 text-sm text-slate-700">
+            <ul className="mt-4 space-y-2.5 text-sm text-[#F2F2F2]">
               {certifications.map((cert, idx) => (
                 <li key={idx} className="flex gap-2.5">
                   <span
-                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-600"
+                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF6A00]"
                     aria-hidden="true"
                   />
                   <span>{cert}</span>
@@ -43,15 +43,15 @@ export function Certifications({
         ) : null}
 
         {achievements.length > 0 ? (
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-500">
+          <div className="rounded-2xl border border-white/10 bg-[#1F1F1F] p-6">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-[#A3A3A3]">
               Achievements
             </h3>
-            <ul className="mt-4 space-y-2.5 text-sm text-slate-700">
+            <ul className="mt-4 space-y-2.5 text-sm text-[#F2F2F2]">
               {achievements.map((item, idx) => (
                 <li key={idx} className="flex gap-2.5">
                   <span
-                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-600"
+                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF6A00]"
                     aria-hidden="true"
                   />
                   <span>{item}</span>

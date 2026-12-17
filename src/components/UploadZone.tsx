@@ -62,22 +62,28 @@ export function UploadZone({
   }
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-slate-50 px-4 py-12 sm:px-6">
-      <div className="w-full max-w-xl">
+    <div className="relative flex min-h-screen flex-col items-center justify-center overflow-x-hidden bg-[#141414] px-4 py-12 text-[#F2F2F2] sm:px-6">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/4 left-1/2 h-80 w-80 -translate-x-1/2 rounded-full bg-[#FF6A00]/10 blur-3xl"
+      />
+
+      <div className="relative w-full max-w-xl">
         <div className="text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3.5 py-1 text-xs font-semibold text-blue-700">
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#FF6A00]/30 bg-[#1F1F1F] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#FF6A00]">
             Resume to Portfolio
           </span>
-          <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
-            Turn your PDF resume into a portfolio website
+          <h1 className="mt-5 text-3xl font-black tracking-tight text-[#F2F2F2] sm:text-5xl">
+            Turn your PDF resume into a{" "}
+            <span className="text-[#FF6A00]">portfolio</span>
           </h1>
-          <p className="mt-3 text-base text-slate-600">
+          <p className="mt-3 text-base text-[#A3A3A3]">
             Upload a text-based PDF resume to extract your experience, skills,
             projects, and embedded links automatically.
           </p>
         </div>
 
-        <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+        <div className="mt-8 rounded-2xl border border-white/10 bg-[#1F1F1F] p-6 shadow-2xl sm:p-8">
           <input
             ref={inputRef}
             type="file"
@@ -119,32 +125,32 @@ export function UploadZone({
                 validateAndSubmit(e.dataTransfer.files?.[0]);
               }
             }}
-            className={`flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed px-6 py-10 text-center transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 ${
+            className={`flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed px-6 py-10 text-center transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6A00] focus-visible:ring-offset-2 focus-visible:ring-offset-[#1F1F1F] ${
               loading
-                ? "cursor-wait border-blue-300 bg-blue-50/40"
+                ? "cursor-wait border-[#FF6A00]/60 bg-[#141414]/60"
                 : dragging
-                  ? "border-blue-600 bg-blue-50/60"
-                  : "border-slate-300 bg-slate-50/60 hover:border-blue-400 hover:bg-blue-50/30"
+                  ? "border-[#FF6A00] bg-[#FF6A00]/10"
+                  : "border-white/15 bg-[#141414]/50 hover:border-[#FF6A00]/70 hover:bg-[#141414]/80"
             }`}
           >
             {loading ? (
               <>
                 <div
-                  className="h-10 w-10 animate-spin rounded-full border-3 border-blue-200 border-t-blue-600"
+                  className="h-10 w-10 animate-spin rounded-full border-3 border-white/15 border-t-[#FF6A00]"
                   aria-hidden="true"
                 />
-                <p className="mt-4 text-base font-semibold text-slate-900">
+                <p className="mt-4 text-base font-bold text-[#F2F2F2]">
                   Reading your resume…
                 </p>
                 {selectedFileName ? (
-                  <p className="mt-1 max-w-full truncate text-sm text-slate-500">
+                  <p className="mt-1 max-w-full truncate text-sm text-[#A3A3A3]">
                     {selectedFileName}
                   </p>
                 ) : null}
               </>
             ) : (
               <>
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#FF6A00]/30 bg-[#FF6A00]/10 text-[#FF6A00]">
                   <svg
                     className="h-6 w-6"
                     viewBox="0 0 24 24"
@@ -158,16 +164,16 @@ export function UploadZone({
                     <line x1="12" x2="12" y1="3" y2="15" />
                   </svg>
                 </div>
-                <p className="mt-4 text-base font-semibold text-slate-900">
+                <p className="mt-4 text-base font-bold text-[#F2F2F2]">
                   Drop your PDF resume here
                 </p>
-                <p className="mt-1 text-sm text-slate-500">
+                <p className="mt-1 text-sm text-[#A3A3A3]">
                   or{" "}
-                  <span className="font-semibold text-blue-600">
+                  <span className="font-bold text-[#FF6A00]">
                     browse from your device
                   </span>
                 </p>
-                <p className="mt-3 text-xs text-slate-400">
+                <p className="mt-3 text-xs text-[#A3A3A3]">
                   PDF up to 4 MB · Max 10 pages
                 </p>
               </>
@@ -177,35 +183,35 @@ export function UploadZone({
           {displayError ? (
             <div
               role="alert"
-              className="mt-4 flex flex-col gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800 sm:flex-row sm:items-center sm:justify-between"
+              className="mt-4 flex flex-col gap-3 rounded-xl border border-red-500/30 bg-red-950/40 p-4 text-sm text-red-200 sm:flex-row sm:items-center sm:justify-between"
             >
               <span>{displayError}</span>
               <button
                 type="button"
                 onClick={handleRetry}
-                className="shrink-0 self-start rounded-lg border border-red-300 bg-white px-3 py-1.5 text-xs font-semibold text-red-700 transition hover:bg-red-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 sm:self-auto"
+                className="shrink-0 self-start rounded-lg border border-red-400/40 bg-[#141414] px-3 py-1.5 text-xs font-bold text-red-200 transition hover:border-red-300 hover:bg-red-900/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6A00] sm:self-auto"
               >
                 Try another file
               </button>
             </div>
           ) : null}
 
-          <div className="mt-6 flex flex-col items-center justify-between gap-3 border-t border-slate-100 pt-5 sm:flex-row">
-            <p className="text-xs text-slate-500">
-              No API key configured yet? Preview with synthetic data.
+          <div className="mt-6 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-5 sm:flex-row">
+            <p className="text-xs text-[#A3A3A3]">
+              Preview without an API key using synthetic data.
             </p>
             <button
               type="button"
               disabled={loading}
               onClick={onViewSample}
-              className="w-full shrink-0 rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 disabled:opacity-50 sm:w-auto"
+              className="w-full shrink-0 rounded-lg bg-[#FF6A00] px-4 py-2 text-sm font-bold text-[#141414] transition hover:bg-[#ff7e24] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6A00] focus-visible:ring-offset-2 focus-visible:ring-offset-[#1F1F1F] disabled:opacity-50 sm:w-auto"
             >
               View sample portfolio
             </button>
           </div>
         </div>
 
-        <p className="mt-5 text-center text-xs text-slate-400">
+        <p className="mt-5 text-center text-xs text-[#A3A3A3]">
           No database or sign-in required. Nothing is stored after you close the
           tab.
         </p>

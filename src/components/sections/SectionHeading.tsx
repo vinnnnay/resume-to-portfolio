@@ -6,13 +6,13 @@ interface SectionHeadingProps {
 
 export function SectionHeading({ id, eyebrow, title }: SectionHeadingProps) {
   return (
-    <div className="mb-6">
-      <p className="text-xs font-semibold uppercase tracking-widest text-blue-600">
+    <div className="mb-8">
+      <p className="text-xs font-bold uppercase tracking-widest text-[#FF6A00]">
         {eyebrow}
       </p>
       <h2
         id={`${id}-heading`}
-        className="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl"
+        className="mt-2 text-2xl font-black tracking-tight text-[#F2F2F2] sm:text-3xl"
       >
         {title}
       </h2>

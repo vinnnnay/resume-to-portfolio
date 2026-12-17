@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Portfolio } from "@/components/Portfolio";
 import { UploadZone } from "@/components/UploadZone";
 import { SAMPLE_PROFILE } from "@/lib/sample";
@@ -12,6 +12,15 @@ export default function Home() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [selectedFileName, setSelectedFileName] = useState<string | null>(null);
+  const [uploadedPdfUrl, setUploadedPdfUrl] = useState<string | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (uploadedPdfUrl) {
+        URL.revokeObjectURL(uploadedPdfUrl);
+      }
+    };
+  }, [uploadedPdfUrl]);
 
   async function handleFileSelected(file: File) {
     setLoading(true);
@@ -37,6 +46,10 @@ export default function Home() {
         return;
       }
 
+      if (uploadedPdfUrl) {
+        URL.revokeObjectURL(uploadedPdfUrl);
+      }
+      setUploadedPdfUrl(URL.createObjectURL(file));
       setProfile(data.profile);
       setIsSample(false);
     } catch {
@@ -48,11 +61,20 @@ export default function Home() {
 
   function handleViewSample() {
     setError(null);
+    if (uploadedPdfUrl) {
+      URL.revokeObjectURL(uploadedPdfUrl);
+      setUploadedPdfUrl(null);
+    }
+    setSelectedFileName("sample-resume.pdf");
     setIsSample(true);
     setProfile(SAMPLE_PROFILE);
   }
 
   function handleReset() {
+    if (uploadedPdfUrl) {
+      URL.revokeObjectURL(uploadedPdfUrl);
+      setUploadedPdfUrl(null);
+    }
     setProfile(null);
     setIsSample(false);
     setError(null);
@@ -60,10 +82,15 @@ export default function Home() {
   }
 
   if (profile) {
+    const resumeDownloadUrl = isSample ? "/sample-resume.pdf" : uploadedPdfUrl;
+    const resumeDownloadName = selectedFileName || "resume.pdf";
+
     return (
       <Portfolio
         profile={profile}
         isSample={isSample}
+        resumeDownloadUrl={resumeDownloadUrl}
+        resumeDownloadName={resumeDownloadName}
         onReset={handleReset}
       />
     );

@@ -18,22 +18,22 @@ export function Skills({ skills }: SkillsProps) {
       <SectionHeading
         id="skills"
         eyebrow="Capabilities"
-        title="Technical & Professional Skills"
+        title="Skills"
       />
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
         {nonEmpty.map((group, idx) => (
           <div
             key={`${group.category}-${idx}`}
-            className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+            className="rounded-2xl border border-white/10 bg-[#1F1F1F] p-6"
           >
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-500">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-[#A3A3A3]">
               {group.category || "Skills"}
             </h3>
             <div className="mt-4 flex flex-wrap gap-2">
               {group.items.map((skill, sIdx) => (
                 <span
                   key={`${skill}-${sIdx}`}
-                  className="inline-flex items-center rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm font-medium text-slate-800"
+                  className="inline-flex items-center rounded-lg border border-white/10 bg-[#141414] px-3 py-1.5 text-sm font-bold text-[#F2F2F2]"
                 >
                   {skill}
                 </span>
