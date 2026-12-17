@@ -1,0 +1,92 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R /Annots [7 0 R 8 0 R 9 0 R 10 0 R 11 0 R 12 0 R] >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 3105 >>
+stream
+BT /F2 20 Tf 54 748 Td (Alex Sharma) Tj ET
+BT /F1 11 Tf 54 728 Td (Full Stack Developer | Bengaluru, India) Tj ET
+BT /F1 10 Tf 54 710 Td (alex.sharma@example.dev  |  +91 98765 01234  |  GitHub  |  LinkedIn  |  Portfolio) Tj ET
+BT /F2 12 Tf 54 682 Td (SUMMARY) Tj ET
+BT /F1 10 Tf 54 666 Td (Full stack engineer focused on building fast, accessible web applications and reliable backend APIs.) Tj ET
+BT /F1 10 Tf 54 652 Td (Experienced with TypeScript, React, Node.js, and PostgreSQL across end-to-end product delivery.) Tj ET
+BT /F2 12 Tf 54 624 Td (TECHNICAL SKILLS) Tj ET
+BT /F1 10 Tf 54 608 Td (Frontend: React, Next.js, TypeScript, Tailwind CSS, HTML5, CSS3) Tj ET
+BT /F1 10 Tf 54 594 Td (Backend & APIs: Node.js, Express, Python, FastAPI, REST APIs) Tj ET
+BT /F1 10 Tf 54 580 Td (Databases & Cloud: PostgreSQL, SQL, Redis, Docker, GitHub Actions) Tj ET
+BT /F2 12 Tf 54 552 Td (WORK EXPERIENCE) Tj ET
+BT /F2 10.5 Tf 54 536 Td (Software Engineer - Northstar Cloud Systems \(Jul 2025 - Present\)) Tj ET
+BT /F1 9.5 Tf 54 521 Td (- Built customer-facing analytics dashboards in Next.js and TypeScript serving 18,000+ monthly active users.) Tj ET
+BT /F1 9.5 Tf 54 507 Td (- Designed REST API endpoints and PostgreSQL queries that reduced p95 report load time by 42%.) Tj ET
+BT /F1 9.5 Tf 54 493 Td (- Added automated schema validation and integration checks in CI to catch payload regressions before release.) Tj ET
+BT /F2 10.5 Tf 54 471 Td (Full Stack Engineering Intern - FinStack Labs \(Jan 2025 - Jun 2025\)) Tj ET
+BT /F1 9.5 Tf 54 456 Td (- Implemented role-based onboarding workflows and reusable form components in React.) Tj ET
+BT /F1 9.5 Tf 54 442 Td (- Built a background document-processing service in Python and FastAPI with structured error reporting.) Tj ET
+BT /F2 12 Tf 54 414 Td (PROJECTS) Tj ET
+BT /F2 10 Tf 54 398 Td (Analytics Dashboard \(Next.js, TypeScript, Tailwind CSS, PostgreSQL\) - View Repository) Tj ET
+BT /F1 9.5 Tf 54 384 Td (Interactive SaaS metrics workspace with cohort filtering, CSV exports, and responsive charts.) Tj ET
+BT /F2 10 Tf 54 364 Td (Career Platform \(React, Node.js, Express, SQL\) - View Repository) Tj ET
+BT /F1 9.5 Tf 54 350 Td (Campus placement portal matching student profiles with engineering roles and interview schedules.) Tj ET
+BT /F2 10 Tf 54 330 Td (DocuFlow Parser \(Python, FastAPI, Docker\) - View Repository) Tj ET
+BT /F1 9.5 Tf 54 316 Td (CLI and HTTP service that extracts structured metadata and embedded hyperlinks from PDF documents.) Tj ET
+BT /F2 12 Tf 54 288 Td (EDUCATION) Tj ET
+BT /F2 10 Tf 54 272 Td (B.Tech in Computer Science & Engineering - National Institute of Technology, Bengaluru \(2021 - 2025\)) Tj ET
+BT /F1 9.5 Tf 54 258 Td (CGPA: 8.9 / 10) Tj ET
+BT /F2 12 Tf 54 230 Td (CERTIFICATIONS & ACHIEVEMENTS) Tj ET
+BT /F1 9.5 Tf 54 214 Td (- AWS Certified Cloud Practitioner) Tj ET
+BT /F1 9.5 Tf 54 200 Td (- Google Cloud Digital Leader) Tj ET
+BT /F1 9.5 Tf 54 186 Td (- Winner, Campus FinTech Hackathon 2024 \(out of 65 teams\)) Tj ET
+BT /F1 9.5 Tf 54 172 Td (- Top 5% finalist in National Full Stack Coding Challenge 2024) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Annot /Subtype /Link /Rect [248 706 286 720] /Border [0 0 0] /A << /Type /Action /S /URI /URI (https://github.com/alexsharma-dev) >> >>
+endobj
+8 0 obj
+<< /Type /Annot /Subtype /Link /Rect [296 706 342 720] /Border [0 0 0] /A << /Type /Action /S /URI /URI (https://linkedin.com/in/alexsharma-dev) >> >>
+endobj
+9 0 obj
+<< /Type /Annot /Subtype /Link /Rect [352 706 398 720] /Border [0 0 0] /A << /Type /Action /S /URI /URI (https://alexsharma.dev) >> >>
+endobj
+10 0 obj
+<< /Type /Annot /Subtype /Link /Rect [410 394 505 408] /Border [0 0 0] /A << /Type /Action /S /URI /URI (https://github.com/alexsharma-dev/analytics-dashboard) >> >>
+endobj
+11 0 obj
+<< /Type /Annot /Subtype /Link /Rect [315 360 410 374] /Border [0 0 0] /A << /Type /Action /S /URI /URI (https://github.com/alexsharma-dev/career-platform) >> >>
+endobj
+12 0 obj
+<< /Type /Annot /Subtype /Link /Rect [280 326 375 340] /Border [0 0 0] /A << /Type /Action /S /URI /URI (https://github.com/alexsharma-dev/docuflow-parser) >> >>
+endobj
+xref
+0 13
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000300 00000 n 
+0000000370 00000 n 
+0000000445 00000 n 
+0000003602 00000 n 
+0000003763 00000 n 
+0000003929 00000 n 
+0000004079 00000 n 
+0000004261 00000 n 
+0000004439 00000 n 
+trailer
+<< /Size 13 /Root 1 0 R >>
+startxref
+4617
+%%EOF
