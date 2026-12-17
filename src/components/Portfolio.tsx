@@ -18,6 +18,7 @@ interface PortfolioProps {
   isSample?: boolean;
   resumeDownloadUrl?: string | null;
   resumeDownloadName?: string;
+  onBackToReview?: () => void;
   onReset: () => void;
 }
 
@@ -26,6 +27,7 @@ export function Portfolio({
   isSample = false,
   resumeDownloadUrl = null,
   resumeDownloadName = "resume.pdf",
+  onBackToReview,
   onReset,
 }: PortfolioProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -253,6 +255,15 @@ export function Portfolio({
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 py-6 text-xs text-[#A3A3A3] sm:flex-row sm:px-6">
           <span>Generated from PDF resume · {profile.name}</span>
           <div className="flex items-center gap-4">
+            {onBackToReview ? (
+              <button
+                type="button"
+                onClick={onBackToReview}
+                className="font-bold text-[#A3A3A3] hover:text-[#F2F2F2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6A00]"
+              >
+                Review sections
+              </button>
+            ) : null}
             <button
               type="button"
               onClick={handleDownloadHtml}

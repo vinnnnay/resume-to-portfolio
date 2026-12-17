@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { ParseEvent } from "@/app/api/parse/route";
+import { ParseReview } from "@/components/ParseReview";
 import { Portfolio } from "@/components/Portfolio";
 import { UploadZone, type ParseStep } from "@/components/UploadZone";
 import { SAMPLE_PROFILE } from "@/lib/sample";
@@ -9,6 +10,7 @@ import type { Profile } from "@/lib/schema";
 
 export default function Home() {
   const [profile, setProfile] = useState<Profile | null>(null);
+  const [showPortfolio, setShowPortfolio] = useState(false);
   const [isSample, setIsSample] = useState(false);
   const [parseStep, setParseStep] = useState<ParseStep>(null);
   const [error, setError] = useState<string | null>(null);
@@ -29,6 +31,7 @@ export default function Home() {
     }
     setUploadedPdfUrl(URL.createObjectURL(file));
     setProfile(parsed);
+    setShowPortfolio(false);
     setIsSample(false);
   }
 
@@ -125,6 +128,7 @@ export default function Home() {
     setSelectedFileName("sample-resume.pdf");
     setIsSample(true);
     setProfile(SAMPLE_PROFILE);
+    setShowPortfolio(false);
   }
 
   function handleReset() {
@@ -133,12 +137,25 @@ export default function Home() {
       setUploadedPdfUrl(null);
     }
     setProfile(null);
+    setShowPortfolio(false);
     setIsSample(false);
     setError(null);
     setSelectedFileName(null);
   }
 
-  if (profile) {
+  if (profile && !showPortfolio) {
+    return (
+      <ParseReview
+        profile={profile}
+        isSample={isSample}
+        fileName={selectedFileName}
+        onGenerate={() => setShowPortfolio(true)}
+        onReset={handleReset}
+      />
+    );
+  }
+
+  if (profile && showPortfolio) {
     const resumeDownloadUrl = isSample ? "/sample-resume.pdf" : uploadedPdfUrl;
     const resumeDownloadName = selectedFileName || "resume.pdf";
 
@@ -148,6 +165,7 @@ export default function Home() {
         isSample={isSample}
         resumeDownloadUrl={resumeDownloadUrl}
         resumeDownloadName={resumeDownloadName}
+        onBackToReview={() => setShowPortfolio(false)}
         onReset={handleReset}
       />
     );
