@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { ground } from "@/lib/ground";
-import { structure } from "@/lib/llm";
+import { readEnvValue, structure } from "@/lib/llm";
 import { readPdf } from "@/lib/pdf";
 import type { Profile } from "@/lib/schema";
 
@@ -76,7 +76,8 @@ async function processResume(
   let pdf;
   try {
     pdf = await readPdf(bytes);
-  } catch {
+  } catch (err) {
+    console.error("PDF read failed:", err);
     return {
       error:
         "Could not read this PDF. It may be damaged, password-protected or over 10 pages.",
@@ -91,7 +92,7 @@ async function processResume(
     };
   }
 
-  if (!process.env.GEMINI_API_KEY?.trim()) {
+  if (!readEnvValue(process.env.GEMINI_API_KEY)) {
     return {
       error: "Server is missing GEMINI_API_KEY. See the README.",
       status: 500,
@@ -113,10 +114,50 @@ async function processResume(
   } catch (err) {
     console.error("Resume parse failed:", err);
     return {
-      error: "Parsing failed. Please try again in a minute.",
+      error: classifyParseError(err),
       status: 502,
     };
   }
+}
+
+function classifyParseError(err: unknown): string {
+  const status =
+    typeof err === "object" && err !== null && "status" in err
+      ? Number((err as { status?: unknown }).status)
+      : NaN;
+  const message =
+    err instanceof Error ? err.message : typeof err === "string" ? err : "";
+  const lower = message.toLowerCase();
+
+  if (
+    status === 401 ||
+    status === 403 ||
+    lower.includes("api_key_invalid") ||
+    lower.includes("api key not valid") ||
+    lower.includes("permission_denied")
+  ) {
+    return "Server GEMINI_API_KEY is invalid or restricted. Check your environment variables.";
+  }
+
+  if (
+    status === 404 ||
+    lower.includes("not_found") ||
+    lower.includes("is not found for api version") ||
+    lower.includes("model") && lower.includes("not found")
+  ) {
+    return "Configured GEMINI_MODEL was not found. Check GEMINI_MODEL in environment variables.";
+  }
+
+  if (
+    status === 429 ||
+    lower.includes("resource_exhausted") ||
+    lower.includes("quota") ||
+    lower.includes("rate limit")
+  ) {
+    return "Gemini API rate limit reached. Please wait a minute and try again.";
+  }
+
+  return "Parsing failed. Please try again in a minute.";
 }
 
 export async function POST(req: Request) {
