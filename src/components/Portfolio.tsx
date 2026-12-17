@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { buildPortfolioHtml, getExportFilename } from "@/lib/exportHtml";
 import type { Profile } from "@/lib/schema";
 import { toSafeHref } from "@/lib/url";
 import { About } from "./sections/About";
@@ -40,6 +41,19 @@ export function Portfolio({
     : null;
 
   const contactHref = hasContact ? "#contact" : emailHref;
+
+  function handleDownloadHtml() {
+    const html = buildPortfolioHtml(profile);
+    const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = getExportFilename(profile.name);
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+  }
 
   const navItems = [
     profile.about.trim() ? { id: "about", label: "About" } : null,
@@ -173,6 +187,16 @@ export function Portfolio({
                   type="button"
                   onClick={() => {
                     setMobileMenuOpen(false);
+                    handleDownloadHtml();
+                  }}
+                  className="inline-flex items-center justify-center rounded-lg border border-white/15 px-4 py-2.5 text-sm font-bold text-[#F2F2F2] transition hover:border-[#FF6A00] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6A00]"
+                >
+                  Download HTML
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
                     onReset();
                   }}
                   className="inline-flex items-center justify-center rounded-lg border border-white/15 px-4 py-2.5 text-sm font-bold text-[#F2F2F2] transition hover:border-[#FF6A00] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6A00]"
@@ -211,6 +235,7 @@ export function Portfolio({
           contactHref={contactHref}
           resumeDownloadUrl={resumeDownloadUrl}
           resumeDownloadName={resumeDownloadName}
+          onDownloadHtml={handleDownloadHtml}
         />
         <About about={profile.about} />
         <Projects projects={profile.projects} />
@@ -227,13 +252,22 @@ export function Portfolio({
       <footer className="border-t border-white/10 bg-[#1F1F1F]/60">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 py-6 text-xs text-[#A3A3A3] sm:flex-row sm:px-6">
           <span>Generated from PDF resume · {profile.name}</span>
-          <button
-            type="button"
-            onClick={onReset}
-            className="font-bold text-[#FF6A00] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6A00]"
-          >
-            Upload another resume
-          </button>
+          <div className="flex items-center gap-4">
+            <button
+              type="button"
+              onClick={handleDownloadHtml}
+              className="font-bold text-[#F2F2F2] hover:text-[#FF6A00] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6A00]"
+            >
+              Download HTML
+            </button>
+            <button
+              type="button"
+              onClick={onReset}
+              className="font-bold text-[#FF6A00] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6A00]"
+            >
+              Upload another resume
+            </button>
+          </div>
         </div>
       </footer>
     </div>

@@ -69,6 +69,7 @@ Resume formats vary widely across single-column, two-column, academic, and chron
 - **No Invented Details (`src/lib/llm.ts` & `src/lib/ground.ts`):** Prompt rules instruct the model to treat the resume as untrusted data and return `""` or `[]` for missing fields. `ground()` cross-checks extracted email, phone, links, skills, and project URLs against the raw PDF text and extracted annotations to strip ungrounded values.
 - **Graceful Missing Sections (`src/components/Portfolio.tsx`):** Every portfolio section returns `null` when its data is empty, and the sticky navigation bar only renders links for sections that exist.
 - **Safe URL Rendering (`src/lib/url.ts`):** Only `http:`, `https:`, and `mailto:` links are rendered, and bare domains automatically receive `https://`.
+- **Standalone HTML Export (`src/lib/exportHtml.ts`):** Users can click **Download HTML** to export a self-contained `.html` portfolio file (with inline CSS, responsive layout, mobile menu, and escaped content) ready to host on GitHub Pages, Netlify Drop, or any static server.
 
 ## Error Handling
 

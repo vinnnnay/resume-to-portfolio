@@ -6,6 +6,7 @@ interface HeroProps {
   contactHref: string | null;
   resumeDownloadUrl?: string | null;
   resumeDownloadName?: string;
+  onDownloadHtml?: () => void;
 }
 
 function getInitials(name: string): string {
@@ -79,6 +80,7 @@ export function Hero({
   contactHref,
   resumeDownloadUrl = null,
   resumeDownloadName = "resume.pdf",
+  onDownloadHtml,
 }: HeroProps) {
   const validLinks = profile.links
     .map((item) => ({
@@ -147,8 +149,8 @@ export function Hero({
             </div>
           ) : null}
 
-          {contactHref || resumeDownloadUrl ? (
-            <div className="flex flex-wrap items-center gap-4 pt-1">
+          {contactHref || resumeDownloadUrl || onDownloadHtml ? (
+            <div className="flex flex-wrap items-center gap-3 pt-1 sm:gap-4">
               {contactHref ? (
                 <a
                   href={contactHref}
@@ -166,6 +168,28 @@ export function Hero({
                 >
                   Download resume
                 </a>
+              ) : null}
+
+              {onDownloadHtml ? (
+                <button
+                  type="button"
+                  onClick={onDownloadHtml}
+                  className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#FF6A00]/60 bg-[#1F1F1F] px-5 py-3 text-sm font-bold text-[#FF6A00] transition hover:border-[#FF6A00] hover:bg-[#FF6A00]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6A00] focus-visible:ring-offset-2 focus-visible:ring-offset-[#141414]"
+                >
+                  <svg
+                    className="h-4 w-4 shrink-0"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    aria-hidden="true"
+                  >
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" x2="12" y1="15" y2="3" />
+                  </svg>
+                  Download HTML
+                </button>
               ) : null}
             </div>
           ) : null}
